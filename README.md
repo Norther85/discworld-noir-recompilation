@@ -13,19 +13,23 @@ small additions (listed below). Its `LICENSE` and `NOTICE` are kept.
 > your own copy of Discworld Noir. The recompiled C is generated on your machine
 > from your copy and stays there: it is gitignored, like the game itself.
 
+| Intro | In game |
+|---|---|
+| ![The GT Interactive logo in the recompiled game](screenshots/1.png) | ![The docks scene in the recompiled game](screenshots/2.png) |
+
 ## Status
 
-Work in progress. It runs into the game:
+Playable. Tested by hand:
 
 | | Status |
 |---|---|
 | Logos, intro movie, main menu | Work, with correct colour and proportions |
 | RESUME GAME, intro text, the movie after it | Work, movies at a steady 24 fps |
-| Mouse | Works in the scaled window |
-| Play | About 20 minutes played by hand with no crash in game code |
-| Sound | Not checked by ear yet |
-| Saving and loading, later chapters | Not tested |
-| The game's own fullscreen mode | Not tested. Use F11 (the presenter's fullscreen) instead |
+| Mouse | Works in the scaled window, hotspots included |
+| Sound | Works: speech, music and movie sound |
+| Saving and loading | Work, also after quitting and starting the game again |
+| Fullscreen | Works (F11) |
+| Play | The first scenes; later chapters are not played yet |
 
 ## Why the original crashes
 
@@ -162,13 +166,11 @@ Only one copy of the game runs at a time.
 
 ## Known problems
 
-- **Long sessions are not tested** since the fix for the game quitting after
-  about 20 minutes (process fibers were not freed).
-- **Sound** has not been checked by ear. DirectSound starts and the movies
-  play.
-- **Saving, loading and later chapters** have not been played.
-- **The game's own fullscreen** (`Start Windowed` = `No`) asks for a
-  640x480 DirectDraw mode and is untested. Use F11.
+- **Later chapters** have not been played, and **long sessions** have not
+  been tested since the fix for the game quitting after about 20 minutes
+  (process fibers were not freed).
+- **The game's own fullscreen setting** (`Start Windowed` = `No`) asks for a
+  640x480 DirectDraw mode and is untested. Use F11, which works.
 - **The fatal-error path** (after a game assert) suspends the file-reading
   thread from another thread. That is untested with the semaphore.
 - **The build is large** (about 220 MB): the generated C is built without
@@ -181,6 +183,7 @@ Only one copy of the game runs at a time.
 
 ```
 README.md, RECON.md   this file, and the analysis and full list of fixes
+screenshots/          the images above
 pcrecomp/             the recompiler toolkit and runtimes
 discworld-recomp/     the project
   run_lift.py         lifting, with Discworld Noir's extra tables and entries

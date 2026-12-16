@@ -7,8 +7,9 @@ recompilation stands.
 
 **Status: the recompiled game runs into the first scene.** The logos, the
 intro movie, the main menu, RESUME GAME, the intro text and the movie after it
-all play with correct colour, proportion and mouse. A player has played for
-about 20 minutes. Sound and most of the gameplay are not checked yet.
+all play with correct colour, proportion and mouse. Played by hand: sound,
+saving and loading (also after a restart) and F11 fullscreen work. Later
+chapters are not played yet.
 
 ## Layout
 
