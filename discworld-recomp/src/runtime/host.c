@@ -180,6 +180,8 @@ static void shim_MessageBoxA(void) {
  * is treated this way; anything else is the real call. */
 #define READ_THREAD_HANDLE 0x005BDFB8u
 static HANDLE g_read_wake;
+static volatile LONG g_spins, g_spin_us;   /* --fps: the main thread's waits on the read thread */
+static int g_fps;
 
 static void shim_SuspendThread(void) {
     uint32_t h = ARG(0);
@@ -206,9 +208,15 @@ static void shim_ResumeThread(void) {
          * the machine to finish it. A real ResumeThread was a native call,
          * which gave the machine up; this answer is not, so give it up. */
         if (!ReleaseSemaphore(g_read_wake, 1, NULL)) {
+            LARGE_INTEGER a, b, f;
+            QueryPerformanceCounter(&a);
             int n = mach_release();
             Sleep(1);
             mach_reacquire(n);
+            QueryPerformanceCounter(&b);
+            QueryPerformanceFrequency(&f);
+            g_spins++;
+            g_spin_us += (LONG)((b.QuadPart - a.QuadPart) * 1000000 / f.QuadPart);
         }
         g_eax = 1;
     } else {
@@ -343,6 +351,17 @@ static int take_present(void* surface, int version, const void* src_rect) {
     }
     if (g_frames++ == 0)
         fprintf(stderr, "[present] %dx%d %ubpp masks %08X %08X %08X\n", w, h, bits, rm, gm, bm);
+    if (g_fps) {
+        static DWORD t0;
+        static unsigned f0;
+        DWORD now = GetTickCount();
+        if (!t0) t0 = now, f0 = g_frames;
+        if (now - t0 >= 2000) {
+            fprintf(stderr, "[fps] t=%lu %.1f fps, %ld waits on the read thread, %ld ms in them\n", now,
+                    (g_frames - f0) * 1000.0 / (now - t0), g_spins, g_spin_us / 1000);
+            t0 = now, f0 = g_frames, g_spins = 0, g_spin_us = 0;
+        }
+    }
     for (int y = r.top; y < r.bottom; y++) {
         const uint8_t* row = px + (size_t)y * pitch;
         uint32_t* o = g_frame + (size_t)y * w;
@@ -717,6 +736,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(argv[i], "--watchdog") && i + 1 < argc) g_watchdog_s = strtoul(argv[++i], NULL, 0);
         else if (!strcmp(argv[i], "--sched-log")) g_sched_log = 1;
         else if (!strcmp(argv[i], "--msglog")) g_msglog = 1;
+        else if (!strcmp(argv[i], "--fps")) g_fps = 1;
         else if (!strcmp(argv[i], "--shot") && i + 2 < argc && g_shots < 8) {
             g_shot_s[g_shots] = strtoul(argv[++i], NULL, 0);
             GetFullPathNameA(argv[++i], MAX_PATH, g_shot_file[g_shots++], NULL);

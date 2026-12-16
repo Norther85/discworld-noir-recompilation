@@ -20,7 +20,7 @@ Work in progress. It runs into the game:
 | | Status |
 |---|---|
 | Logos, intro movie, main menu | Work, with correct colour and proportions |
-| RESUME GAME, intro text, the movie after it | Work |
+| RESUME GAME, intro text, the movie after it | Work, movies at a steady 24 fps |
 | Mouse | Works in the scaled window |
 | Play | About 20 minutes played by hand with no crash in game code |
 | Sound | Not checked by ear yet |
@@ -61,7 +61,9 @@ in [RECON.md](RECON.md).
   never lost.
 - **The movie (BMV) decoder:** one return address it reaches only through a
   register is lifted. Its code snippets that it rewrites in its data at run
-  time run as original machine code.
+  time run as original machine code. Calls into them no longer make a system
+  call each (one per pixel), so movies play at their full 24 fps instead of
+  under 1 fps.
 - **Display:** the game is relaunched under Windows' 16-bit colour mode, and
   each frame is shown by pcrecomp's presenter. It keeps square pixels in a
   resizable window: F11 fullscreen, F12 scaling, F10 settings.
@@ -74,6 +76,8 @@ Changes to pcrecomp (both could go upstream):
   `native32.h`): each fiber needs its own exception-frame chain.
 - `present_client_to_frame()` (`present_win.c`, `present.h`, a stub in
   `present_sdl.c`): maps window points to frame pixels.
+- `native32.c`: data sections already made executable are cached, so a call
+  into code there skips `VirtualQuery`.
 
 ## What you need
 
@@ -147,6 +151,7 @@ registry.
 | `--shot S FILE.bmp` | Save the game's frame at S seconds |
 | `--key VK@S`, `--click X,Y@S` | Scripted key press, or click at frame coordinates |
 | `--msglog`, `--sched-log` | Log window messages, or process switches |
+| `--fps` | Log the frame rate every 2 seconds |
 
 A crash writes `build\discworld_crash.log`, with the faulting function and its
 stack. `tools\stacks.exe <pid>` snapshots the threads of a hung game from

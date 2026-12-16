@@ -328,7 +328,18 @@ static uint32_t sec_size(const IMAGE_SECTION_HEADER* s) {
     return s->Misc.VirtualSize ? s->Misc.VirtualSize : s->SizeOfRawData;
 }
 
+/* Sections already made executable. A call into one is checked here without
+ * VirtualQuery: the lookup runs on every call, and a decoder that calls a
+ * DATA stub per pixel (Discworld Noir's BMV movies, 0x0041A7AF) made one
+ * system call per pixel, and its movies ran at under one frame a second. */
+#define MAX_DSC 8
+static struct { uint32_t lo, hi; } g_dsc[MAX_DSC];
+static volatile LONG g_dsc_n;
+
 static int data_section_code(uint32_t va) {
+    LONG n = g_dsc_n < MAX_DSC ? g_dsc_n : MAX_DSC;
+    for (LONG i = 0; i < n; i++)
+        if (va >= g_dsc[i].lo && va < g_dsc[i].hi) return 1;
     for (int i = 0; i < g_mod_n; i++) {
         uint32_t base = g_mods[i].base;
         if (va < base || va >= base + g_mods[i].span) continue;
@@ -346,6 +357,8 @@ static int data_section_code(uint32_t va) {
                 fprintf(stderr, "[native32] %s: code in data section %.8s (0x%08X) runs natively\n",
                         g_mods[i].name, (const char*)s->Name, va);
             }
+            LONG k2 = InterlockedIncrement(&g_dsc_n) - 1;
+            if (k2 < MAX_DSC) g_dsc[k2].lo = lo, g_dsc[k2].hi = hi;
             return 1;
         }
         return 0;
