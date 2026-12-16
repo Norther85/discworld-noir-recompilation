@@ -1,0 +1,65 @@
+# Build output
+build/
+build-*/
+out/
+cmake-build-*/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# IDE
+.vs/
+.vscode/
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# --- Retail game files: NOT redistributed (REPO_RULES section 3) ---
+game/
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.iso
+*.zip
+
+# Generated from the binaries, never committed: the unwrapped and rebased
+# images, the catalogs, the lifted C and every other analysis of them.
+src/recomp/gen/
+work/
+analysis/
+
+# Recordings and logs of runs
+*.mp4
+*.log
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Discworld Noir's data: scenes, movies, music, samples, saves
+*.scn
+*.SCN
+*.bmv
+*.BMV
+*.mus
+*.MUS
+*.smp
+*.SMP
+*.idx
+*.gbl
+*.rbh
+*.vmc
+*.pal
+*.7z
+*.bmp
+# The registry file the host makes on first run: it holds the local game path
+*.reg
+discworld_crash.log
+!docs/**/*.png
+setup.log
+*.lnk

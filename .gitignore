@@ -1,0 +1,15 @@
+# Never commit the game or anything made from it (see README).
+dvd/
+/discworld-recomp/game
+/discworld-recomp/game/
+*.7z
+*.exe
+*.dll
+*.obj
+*.pdb
+*.bmp
+*.log
+*.reg
+.vs/
+.vscode/
+__pycache__/

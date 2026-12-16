@@ -1,0 +1,9 @@
+# Scripts and files that run on Linux or in Docker keep LF, whatever the
+# checkout platform: a CRLF build.sh or entrypoint fails with "bash\r".
+*.sh                 text eol=lf
+Dockerfile           text eol=lf
+*.dockerignore       text eol=lf
+*.yml                text eol=lf
+*.cmd                text eol=crlf
+*.bat                text eol=crlf
+*.ps1                text eol=crlf
