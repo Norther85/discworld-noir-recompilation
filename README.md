@@ -29,7 +29,8 @@ Playable. Tested by hand:
 | Sound | Works: speech, music and movie sound |
 | Saving and loading | Work, also after quitting and starting the game again |
 | Fullscreen | Works (F11) |
-| Play | The first scenes; later chapters are not played yet |
+| Later chapters | Saves from across the whole game load, from the later CDs up to the final stage |
+| Play | The first scenes played; later chapters not played through yet |
 
 ## Why the original crashes
 
@@ -166,7 +167,8 @@ Only one copy of the game runs at a time.
 
 ## Known problems
 
-- **Later chapters** have not been played, and **long sessions** have not
+- **Later chapters** load from saves but have not been played through, and
+  **long sessions** have not
   been tested since the fix for the game quitting after about 20 minutes
   (process fibers were not freed).
 - **The game's own fullscreen setting** (`Start Windowed` = `No`) asks for a

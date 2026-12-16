@@ -8,8 +8,9 @@ recompilation stands.
 **Status: the recompiled game runs into the first scene.** The logos, the
 intro movie, the main menu, RESUME GAME, the intro text and the movie after it
 all play with correct colour, proportion and mouse. Played by hand: sound,
-saving and loading (also after a restart) and F11 fullscreen work. Later
-chapters are not played yet.
+saving and loading (also after a restart) and F11 fullscreen work. Saves
+from across the whole game, from the later CDs up to the final stage, load.
+Later chapters have not been played through.
 
 ## Layout
 
